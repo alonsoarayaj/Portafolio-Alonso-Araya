@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlonsoArayaJ</title>
+<meta name="claude:search" content="Portafolio audiovisual de AlonsoArayaJ con video de portada, formulario de contacto y páginas de videos y fotografías.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="index.html">
+    <img class="logo" src="media/logo.png" alt="">
+    <span>AlonsoArayaJ</span>
+  </a>
+  <nav aria-label="Principal"><a href="index.html" aria-current="page">Inicio</a><a href="videos.html">Videos</a><a href="fotografias.html">Fotografías</a><a href="acerca.html">Acerca de mí</a><a href="index.html#contacto">Contacto</a></nav>
+</header>
+<main>
+<section class="portada" aria-label="Video de portada">
+  <div class="aviso"><strong>Aquí va tu video de portada</strong><span>Guárdalo como media/portada.mp4</span></div>
+  <video id="video-portada" autoplay muted loop playsinline preload="metadata"><source src="media/portada.mp4" type="video/mp4"></video>
+  <button type="button" id="sonido" hidden>Activar sonido</button>
+  <a class="bajar" href="#contacto">Contacto ↓</a>
+</section>
+<section class="contacto" id="contacto">
+  <h1>Contacto</h1>
+  <p>Cuéntame sobre tu proyecto, la fecha y lo que necesitas.</p>
+  <form id="formulario">
+    <label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required>
+    <label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required>
+    <label for="asunto">Asunto</label><input id="asunto" name="asunto">
+    <label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="6" required></textarea>
+    <button type="submit">Enviar mensaje</button>
+    <p id="estado" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>© 2026 AlonsoArayaJ</footer>
+<script src="contenido.js"></script>
+<script src="sitio.js"></script>
+</body>
+</html>

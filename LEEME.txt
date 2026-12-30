@@ -1,0 +1,9 @@
+CÓMO COMPLETAR TU SITIO
+1. Video de portada: guárdalo como media/portada.mp4 (MP4 H.264, idealmente menos de 20 MB).
+2. Videos y fotos: edita contenido.js con cualquier editor de texto. Cada categoría es una fila;
+   para sumar un video o una foto, copia una línea dentro de su categoría y separa las líneas con comas.
+   Las imágenes van en la carpeta media.
+3. Formulario: en contenido.js escribe tu correo o la dirección de Formspree.
+4. Texto "Acerca de mí": edita acerca.html.
+5. Para verlo en tu computador: descomprime la carpeta completa y abre index.html.
+6. Para publicarlo en internet: arrastra la carpeta descomprimida a app.netlify.com/drop.
