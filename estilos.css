@@ -59,17 +59,17 @@ footer{border-top:1px solid var(--linea);padding:24px;text-align:center;color:va
 /* Tamaños de letra en escritorio */
 @media(min-width:1025px){
 :root{--alto:93px}
-.marca{font-size:min(33px,2.8vw);white-space:nowrap}
-nav{font-size:min(30px,2.5vw);gap:6px 2.4vw;margin-right:0;white-space:nowrap}
-/* resto de los textos: 80% más grandes */
-body{font-size:28.8px}
-h1{font-size:clamp(28.8px,4.5vw,50.4px)}
-h2{font-size:32px}
-.aviso strong{font-size:39.6px}
-#formulario button,.boton{font-size:28.8px}
-dialog button{font-size:24px}
-footer{font-size:25.2px}
-.contacto{max-width:900px}
+.marca{font-size:16.5px;white-space:nowrap}
+nav{font-size:15px;gap:6px 2.4vw;margin-right:0;white-space:nowrap}
+/* resto de los textos: a la mitad */
+body{font-size:14.4px}
+h1{font-size:clamp(14.4px,2.25vw,25.2px)}
+h2{font-size:16px}
+.aviso strong{font-size:19.8px}
+#formulario button,.boton{font-size:14.4px}
+dialog button{font-size:12px}
+footer{font-size:12.6px}
+.contacto{max-width:640px}
 }
 /* Transición suave entre páginas */
 main,footer{animation:entrar .5s ease both;transition:opacity .3s ease}
