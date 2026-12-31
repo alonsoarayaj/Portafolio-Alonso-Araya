@@ -97,6 +97,9 @@ if (formulario) formulario.addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const estado = document.getElementById("estado");
   const d = new FormData(formulario);
+  // El tema elegido va en el asunto del correo que recibes
+  const titulo = [d.get("tema"), d.get("asunto")].filter(Boolean).join(" - ");
+  d.set("subject", titulo);
   const { formspree, correo } = SITIO.contacto || {};
   if (formspree) {
     estado.textContent = "Enviando…";
@@ -110,7 +113,7 @@ if (formulario) formulario.addEventListener("submit", async (ev) => {
     }
   } else if (correo) {
     const cuerpo = `${d.get("mensaje")}\n\n${d.get("nombre")} (${d.get("correo")})`;
-    location.href = `mailto:${correo}?subject=${encodeURIComponent(`[${d.get("motivo")}] ${d.get("asunto") || "Contacto desde el portafolio"}`)}&body=${encodeURIComponent(cuerpo)}`;
+    location.href = `mailto:${correo}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(cuerpo)}`;
     estado.textContent = "Se abrirá tu programa de correo. Si no se abre, escribe a " + correo;
   } else {
     estado.textContent = "El formulario todavía no está conectado, así que el mensaje no se envió.";
