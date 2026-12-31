@@ -1,0 +1,88 @@
+# Configuración del panel de administración (Pages CMS)
+media:
+  - name: imagenes
+    label: Imágenes
+    input: media
+    output: /media
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 5MB
+    rename: safe
+  - name: videos
+    label: Videos
+    input: media
+    output: /media
+    extensions: [mp4]
+    maxsize: 25MB
+    rename: safe
+content:
+  - name: sitio
+    label: Mi sitio
+    type: file
+    path: contenido.json
+    fields:
+      - name: general
+        label: Nombre, logo y pie de página
+        type: object
+        fields:
+          - { name: nombre, label: Nombre del menú, type: string }
+          - { name: logo, label: Logo, type: image, options: { media: imagenes } }
+          - { name: pie, label: Pie de página, type: string }
+      - name: portada
+        label: Portada
+        type: object
+        fields:
+          - { name: video, label: Video de portada (máx. 25 MB), type: file, options: { media: videos } }
+      - name: videos
+        label: Videos
+        type: object
+        fields:
+          - { name: titulo, label: Título de la página, type: string }
+          - name: categorias
+            label: Categorías (una fila cada una)
+            type: object
+            list: true
+            fields:
+              - { name: subtitulo, label: Subtítulo de la fila, type: string }
+              - name: elementos
+                label: Material de esta categoría
+                type: object
+                list: true
+                fields:
+                  - { name: titulo, label: Título, type: string }
+                  - { name: detalle, label: Descripción, type: string }
+                  - { name: youtube, label: Enlace de YouTube, type: string }
+                  - { name: archivo, label: O un video corto (máx. 25 MB), type: file, options: { media: videos } }
+      - name: fotos
+        label: Fotografías
+        type: object
+        fields:
+          - { name: titulo, label: Título de la página, type: string }
+          - name: categorias
+            label: Categorías (una fila cada una)
+            type: object
+            list: true
+            fields:
+              - { name: subtitulo, label: Subtítulo de la fila, type: string }
+              - name: elementos
+                label: Material de esta categoría
+                type: object
+                list: true
+                fields:
+                  - { name: titulo, label: Título, type: string }
+                  - { name: detalle, label: Descripción, type: string }
+                  - { name: archivo, label: Fotografía, type: image, options: { media: imagenes } }
+      - name: acerca
+        label: Acerca de mí
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: foto, label: Tu foto, type: image, options: { media: imagenes } }
+          - { name: texto, label: Texto (deja una línea en blanco entre párrafos), type: text }
+      - name: contacto
+        label: Contacto
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto de introducción, type: text }
+          - { name: formspree, label: Dirección de Formspree, type: string }
+          - { name: correo, label: Correo (si no usas Formspree), type: string }
