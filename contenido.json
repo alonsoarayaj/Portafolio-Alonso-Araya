@@ -1,0 +1,309 @@
+{
+  "general": {
+    "nombre": "AlonsoArayaJ",
+    "logo": "media/logo.png",
+    "pie": "© 2026 AlonsoArayaJ"
+  },
+  "portada": {
+    "video": "media/portada.mp4"
+  },
+  "contacto": {
+    "titulo": "Contacto",
+    "texto": "Cuéntame sobre tu proyecto, la fecha y lo que necesitas.",
+    "formspree": "",
+    "correo": ""
+  },
+  "videos": {
+    "titulo": "Videos",
+    "categorias": [
+      {
+        "subtitulo": "Registro de Eventos",
+        "elementos": [
+          {
+            "titulo": "Título del video 1",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 2",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 3",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 4",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          }
+        ]
+      },
+      {
+        "subtitulo": "Celebraciones Familiares",
+        "elementos": [
+          {
+            "titulo": "Título del video 1",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 2",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 3",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 4",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          }
+        ]
+      },
+      {
+        "subtitulo": "Marketing Redes Sociales",
+        "elementos": [
+          {
+            "titulo": "Título del video 1",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 2",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 3",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 4",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          }
+        ]
+      },
+      {
+        "subtitulo": "Documental",
+        "elementos": [
+          {
+            "titulo": "Título del video 1",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 2",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 3",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 4",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          }
+        ]
+      },
+      {
+        "subtitulo": "Animación",
+        "elementos": [
+          {
+            "titulo": "Título del video 1",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 2",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 3",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 4",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          }
+        ]
+      },
+      {
+        "subtitulo": "Ficción",
+        "elementos": [
+          {
+            "titulo": "Título del video 1",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 2",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 3",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 4",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          }
+        ]
+      },
+      {
+        "subtitulo": "Experimentación Artística",
+        "elementos": [
+          {
+            "titulo": "Título del video 1",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 2",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 3",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título del video 4",
+            "detalle": "Descripción breve",
+            "youtube": "",
+            "archivo": ""
+          }
+        ]
+      }
+    ]
+  },
+  "fotos": {
+    "titulo": "Fotografías",
+    "categorias": [
+      {
+        "subtitulo": "Eventos",
+        "elementos": [
+          {
+            "titulo": "Título de la fotografía 1",
+            "detalle": "Descripción breve",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título de la fotografía 2",
+            "detalle": "Descripción breve",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título de la fotografía 3",
+            "detalle": "Descripción breve",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título de la fotografía 4",
+            "detalle": "Descripción breve",
+            "archivo": ""
+          }
+        ]
+      },
+      {
+        "subtitulo": "Celebraciones Familiares",
+        "elementos": [
+          {
+            "titulo": "Título de la fotografía 1",
+            "detalle": "Descripción breve",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título de la fotografía 2",
+            "detalle": "Descripción breve",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título de la fotografía 3",
+            "detalle": "Descripción breve",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título de la fotografía 4",
+            "detalle": "Descripción breve",
+            "archivo": ""
+          }
+        ]
+      },
+      {
+        "subtitulo": "Proyectos Artísticos o Personales",
+        "elementos": [
+          {
+            "titulo": "Título de la fotografía 1",
+            "detalle": "Descripción breve",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título de la fotografía 2",
+            "detalle": "Descripción breve",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título de la fotografía 3",
+            "detalle": "Descripción breve",
+            "archivo": ""
+          },
+          {
+            "titulo": "Título de la fotografía 4",
+            "detalle": "Descripción breve",
+            "archivo": ""
+          }
+        ]
+      }
+    ]
+  },
+  "acerca": {
+    "titulo": "Acerca de mí",
+    "foto": "",
+    "texto": "Soy Alonso Araya J. Este es un texto de ejemplo: aquí puedes contar a qué te dedicas, qué tipo de proyectos haces y desde dónde trabajas.\n\nTambién puedes sumar tu experiencia, los equipos que usas y algunos clientes o colaboraciones."
+  }
+}

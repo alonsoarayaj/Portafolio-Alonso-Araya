@@ -76,3 +76,5 @@ main,footer{animation:entrar .5s ease both;transition:opacity .3s ease}
 body.saliendo main,body.saliendo footer{animation:none;opacity:0}
 @keyframes entrar{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){main,footer{animation:none;transition:none}}
+.retrato{overflow:hidden}
+.retrato img{width:100%;height:100%;object-fit:cover}

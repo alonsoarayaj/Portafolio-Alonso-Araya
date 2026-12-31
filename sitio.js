@@ -4,13 +4,36 @@ const crear = (tag, props = {}, hijos = []) => {
   return e;
 };
 
+// Las rutas que guarda el panel pueden empezar con "/"
+const ruta = (r) => (r || "").replace(/^\//, "");
+const youtubeId = (v) => (String(v || "").match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1] || String(v || "").trim();
+let SITIO = {};
+
+// Carga los textos y archivos que editas en el panel (contenido.json)
+async function iniciar() {
+try {
+  const r = await fetch("contenido.json", { cache: "no-cache" });
+  if (!r.ok) throw new Error();
+  SITIO = await r.json();
+} catch {
+  console.warn("No se pudo leer contenido.json");
+}
+const dato = (clave) => clave.split(".").reduce((o, k) => o?.[k], SITIO);
+for (const e of document.querySelectorAll("[data-texto]")) if (dato(e.dataset.texto)) e.textContent = dato(e.dataset.texto);
+for (const e of document.querySelectorAll("[data-src]")) if (dato(e.dataset.src)) e.src = ruta(dato(e.dataset.src));
+
+const bio = document.getElementById("bio");
+if (bio) for (const p of (SITIO.acerca?.texto || "").split(/\n\s*\n/)) bio.append(crear("p", { textContent: p }));
+const retrato = document.getElementById("retrato");
+if (retrato && SITIO.acerca?.foto) retrato.replaceChildren(crear("img", { src: ruta(SITIO.acerca.foto), alt: "Retrato" }));
+
 // Portada
 const video = document.getElementById("video-portada");
 if (video) {
   const boton = document.getElementById("sonido");
-  const fuente = video.querySelector("source");
-  fuente.addEventListener("error", () => video.hidden = true);
-  if (fuente.parentNode.networkState === 3) video.hidden = true;
+  video.addEventListener("error", () => video.hidden = true);
+  video.muted = true;
+  video.src = ruta(SITIO.portada?.video) || "media/portada.mp4";
   video.addEventListener("playing", () => boton.hidden = false);
   boton.addEventListener("click", () => {
     video.muted = !video.muted;
@@ -42,17 +65,17 @@ const carrusel = (nombre, figuras) => {
   return caja;
 };
 const pintarFilas = (contenedor, filas, medio) => {
-  for (const f of filas) contenedor.append(crear("section", { className: "grupo" }, [
+  for (const f of filas.filter((c) => c.elementos?.length)) contenedor.append(crear("section", { className: "grupo" }, [
     crear("h2", { textContent: f.subtitulo }),
     carrusel(f.subtitulo, f.elementos.map((x) => crear("figure", {}, [medio(x), pie(x)])))
   ]));
 };
 
 const lista = document.getElementById("lista-videos");
-if (lista) pintarFilas(lista, SITIO.videos, (v) => {
+if (lista) pintarFilas(lista, SITIO.videos?.categorias || [], (v) => {
   const marco = crear("div", { className: "marco" });
-  if (v.youtube) marco.append(crear("iframe", { src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.youtube), title: v.titulo, allow: "fullscreen; encrypted-media; picture-in-picture", allowFullscreen: true, loading: "lazy" }));
-  else if (v.archivo) marco.append(crear("video", { src: v.archivo, controls: true, preload: "metadata" }));
+  if (v.youtube) marco.append(crear("iframe", { src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(youtubeId(v.youtube)), title: v.titulo, allow: "fullscreen; encrypted-media; picture-in-picture", allowFullscreen: true, loading: "lazy" }));
+  else if (v.archivo) marco.append(crear("video", { src: ruta(v.archivo), controls: true, preload: "metadata" }));
   else marco.append("Tu video");
   return marco;
 });
@@ -60,10 +83,10 @@ if (lista) pintarFilas(lista, SITIO.videos, (v) => {
 const galeria = document.getElementById("lista-fotos");
 if (galeria) {
   const visor = document.getElementById("visor"), grande = document.getElementById("visor-img");
-  pintarFilas(galeria, SITIO.fotos, (f) => {
+  pintarFilas(galeria, SITIO.fotos?.categorias || [], (f) => {
     if (!f.archivo) return crear("div", { className: "marco foto", textContent: "Tu fotografía" });
-    const boton = crear("button", { type: "button", className: "marco foto" }, [crear("img", { src: f.archivo, alt: f.titulo, loading: "lazy" })]);
-    boton.addEventListener("click", () => { grande.src = f.archivo; grande.alt = f.titulo; visor.showModal(); });
+    const boton = crear("button", { type: "button", className: "marco foto" }, [crear("img", { src: ruta(f.archivo), alt: f.titulo, loading: "lazy" })]);
+    boton.addEventListener("click", () => { grande.src = ruta(f.archivo); grande.alt = f.titulo; visor.showModal(); });
     return boton;
   });
 }
@@ -74,24 +97,28 @@ if (formulario) formulario.addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const estado = document.getElementById("estado");
   const d = new FormData(formulario);
-  if (SITIO.formspree) {
+  const { formspree, correo } = SITIO.contacto || {};
+  if (formspree) {
     estado.textContent = "Enviando…";
     try {
-      const r = await fetch(SITIO.formspree, { method: "POST", body: d, headers: { Accept: "application/json" } });
+      const r = await fetch(formspree, { method: "POST", body: d, headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error();
       formulario.reset();
       estado.textContent = "Mensaje enviado. ¡Gracias!";
     } catch {
       estado.textContent = "No se pudo enviar. Inténtalo de nuevo en unos minutos.";
     }
-  } else if (SITIO.correo) {
+  } else if (correo) {
     const cuerpo = `${d.get("mensaje")}\n\n${d.get("nombre")} (${d.get("correo")})`;
-    location.href = `mailto:${SITIO.correo}?subject=${encodeURIComponent(d.get("asunto") || "Contacto desde el portafolio")}&body=${encodeURIComponent(cuerpo)}`;
-    estado.textContent = "Se abrirá tu programa de correo. Si no se abre, escribe a " + SITIO.correo;
+    location.href = `mailto:${correo}?subject=${encodeURIComponent(d.get("asunto") || "Contacto desde el portafolio")}&body=${encodeURIComponent(cuerpo)}`;
+    estado.textContent = "Se abrirá tu programa de correo. Si no se abre, escribe a " + correo;
   } else {
     estado.textContent = "El formulario todavía no está conectado, así que el mensaje no se envió.";
   }
 });
+
+}
+iniciar();
 
 // Transición suave: la página se desvanece antes de abrir otra del sitio
 document.addEventListener("click", (ev) => {

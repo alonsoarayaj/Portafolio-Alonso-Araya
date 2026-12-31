@@ -1,9 +1,22 @@
-CÓMO COMPLETAR TU SITIO
-1. Video de portada: guárdalo como media/portada.mp4 (MP4 H.264, idealmente menos de 20 MB).
-2. Videos y fotos: edita contenido.js con cualquier editor de texto. Cada categoría es una fila;
-   para sumar un video o una foto, copia una línea dentro de su categoría y separa las líneas con comas.
-   Las imágenes van en la carpeta media.
-3. Formulario: en contenido.js escribe tu correo o la dirección de Formspree.
-4. Texto "Acerca de mí": edita acerca.html.
-5. Para verlo en tu computador: descomprime la carpeta completa y abre index.html.
-6. Para publicarlo en internet: arrastra la carpeta descomprimida a app.netlify.com/drop.
+CÓMO PONER EN LÍNEA TU SITIO Y SU PANEL (una sola vez)
+1. Crea una cuenta gratis en https://github.com
+2. Crea un repositorio nuevo y PÚBLICO, por ejemplo "portafolio".
+3. Descomprime este ZIP. En el repositorio: Add file > Upload files, arrastra TODO el contenido
+   (incluida la carpeta media) y pulsa Commit changes.
+   El archivo .pages.yml está oculto en algunos computadores:
+   en Mac muéstralo con Cmd+Shift+. y en Windows con Ver > Elementos ocultos.
+4. En el repositorio: Settings > Pages > Source "Deploy from a branch", rama main, carpeta / (root) > Save.
+   En unos minutos tu sitio quedará en https://TUUSUARIO.github.io/portafolio/
+5. Entra a https://app.pagescms.org con tu cuenta de GitHub, instala su aplicación y abre "portafolio".
+
+PARA EDITAR (cada vez)
+Entra a https://app.pagescms.org > portafolio > Mi sitio. Cambia textos, sube archivos y guarda.
+El sitio se actualiza solo en uno o dos minutos.
+
+TAMAÑOS
+- Videos largos: súbelos a YouTube y pega el enlace.
+- Video de portada o videos cortos: MP4 de hasta 25 MB.
+- Fotos: JPG de hasta 5 MB.
+
+NOTA: abrir index.html directamente desde tu computador ya no muestra los videos y fotos;
+el sitio los lee cuando está publicado.

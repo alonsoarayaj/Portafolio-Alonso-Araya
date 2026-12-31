@@ -16,20 +16,18 @@
 <body>
 <header class="barra">
   <a class="marca" href="index.html">
-    <img class="logo" src="media/logo.png" alt="">
-    <span>AlonsoArayaJ</span>
+    <img class="logo" src="media/logo.png" alt="" data-src="general.logo">
+    <span data-texto="general.nombre">AlonsoArayaJ</span>
   </a>
   <nav aria-label="Principal"><a href="index.html">Inicio</a><a href="videos.html">Videos</a><a href="fotografias.html">Fotografías</a><a href="acerca.html" aria-current="page">Acerca de mí</a><a href="index.html#contacto">Contacto</a></nav>
 </header>
 <main>
-<section class="pagina acerca"><h1>Acerca de mí</h1>
-<div class="retrato">Tu foto</div>
-<div><p>Soy Alonso Araya J. Este es un texto de ejemplo: aquí puedes contar a qué te dedicas, qué tipo de proyectos haces y desde dónde trabajas.</p>
-<p>También puedes sumar tu experiencia, los equipos que usas y algunos clientes o colaboraciones.</p>
+<section class="pagina acerca"><h1 data-texto="acerca.titulo">Acerca de mí</h1>
+<div class="retrato" id="retrato">Tu foto</div>
+<div><div id="bio"></div>
 <a class="boton" href="index.html#contacto">Escríbeme</a></div></section>
 </main>
-<footer>© 2026 AlonsoArayaJ</footer>
-<script src="contenido.js"></script>
+<footer data-texto="general.pie">© 2026 AlonsoArayaJ</footer>
 <script src="sitio.js"></script>
 </body>
 </html>
