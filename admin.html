@@ -35,7 +35,7 @@ summary{cursor:pointer;margin-top:6px}
 <div class="app"><aside id="menu"></aside><main class="lienzo" id="lienzo"></main></div>
 <script>
 const TIPOS_SEC=["Bloque","Hero","Formulario"], TIPOS_EL=["Media","Texto","Formulario de Contacto"];
-const el=(tipo="Media")=>({tipo,titulo:"",texto:"",fuente:"",alinear:"centro",ancho:"100"});
+const el=(tipo="Media")=>({tipo,titulo:"",rol:"",texto:"",fuente:"",alinear:"centro",ancho:"100"});
 const sec=(tipo,...elementos)=>({tipo,elementos});
 let datos=null, actual=0, arrastre=null;
 const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(datos))}catch{}};
@@ -82,7 +82,7 @@ function subir(x){
 }
 function vistaElemento(x,lista,i){
  const prop=h("details",{open:abiertos.has(x),ontoggle:()=>prop.open?abiertos.add(x):abiertos.delete(x)},
-  h("summary",{textContent:"Propiedades"}),campo("Título",x,"titulo"),campo("Descripción",x,"texto"),campo("Archivo o enlace",x,"fuente"),subir(x),
+  h("summary",{textContent:"Propiedades"}),campo("Título",x,"titulo"),...(x.tipo==="Media"?[campo("Rol",x,"rol")]:[]),campo("Descripción",x,"texto"),campo("Archivo o enlace",x,"fuente"),subir(x),
   h("label",{},"Alinear ",selector(["izquierda","centro","derecha"],x.alinear,v=>x.alinear=v)),
   h("label",{},"Ancho (%) ",selector(["50","75","100"],x.ancho,v=>x.ancho=v)));
  // Mientras se escribe, no se arrastra el bloque
@@ -135,7 +135,7 @@ function htmlElemento(x,tipoSec,ver){
   else if(x.fuente)m=`<img src="${esc(src)}" alt="${esc(x.titulo)}">`;
   else m=`<div class="marco">Sin archivo</div>`;
  }
- const pie=(x.titulo?`<strong>${esc(x.titulo)}</strong>`:"")+(x.texto?`<p>${esc(x.texto)}</p>`:"");
+ const pie=(x.titulo?`<strong>${esc(x.titulo)}</strong>`:"")+(x.tipo==="Media"&&x.rol?`<span class="rol">${esc(x.rol)}</span>`:"")+(x.texto?`<p>${esc(x.texto)}</p>`:"");
  return `<figure style="text-align:${({izquierda:"left",centro:"center",derecha:"right"})[x.alinear]};width:${+x.ancho}%;justify-self:${({izquierda:"start",centro:"center",derecha:"end"})[x.alinear]}">${m}<figcaption>${pie}</figcaption></figure>`;
 }
 function htmlPagina(d,p,ver){
@@ -152,7 +152,7 @@ function htmlPagina(d,p,ver){
 <title>${esc(p.nombre)} · ${esc(g.nombre)}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap">
 <link rel="icon" href="favicon.ico"><link rel="manifest" href="sitio.webmanifest"><link rel="stylesheet" href="estilos.css">
-<style>.bloque{max-width:1200px;margin:0 auto;padding:32px 16px}.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px}.bloque img{width:100%}.portada figure{width:100%!important;height:100%}.portada figcaption{display:none}.portada img{width:100%;height:100%;object-fit:cover}@media(max-width:700px){.cols{grid-template-columns:1fr}}</style></head>
+<style>.bloque{max-width:1200px;margin:0 auto;padding:32px 16px}.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px}.bloque img{width:100%}.bloque figcaption{display:flex;flex-direction:column;gap:10px}.bloque figcaption p{margin:0}.rol{font-style:italic;opacity:.75}.portada figure{width:100%!important;height:100%}.portada figcaption{display:none}.portada img{width:100%;height:100%;object-fit:cover}@media(max-width:700px){.cols{grid-template-columns:1fr}}</style></head>
 <body><header class="barra"><a class="marca" href="index.html"><img class="logo" src="${esc(ver((g.logo||"media/logo.png").replace(/^\//,"")))}" alt=""><span>${esc(g.nombre)}</span></a><nav aria-label="Principal">${nav}</nav></header>
 <main>${cuerpo}</main><footer>${esc(g.pie)}</footer><script src="sitio.js"><\/script></body></html>`;
 }
