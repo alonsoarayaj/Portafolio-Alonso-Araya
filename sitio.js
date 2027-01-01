@@ -136,3 +136,17 @@ document.addEventListener("click", (ev) => {
 });
 // Al volver con el botón "atrás", la página se muestra de nuevo
 addEventListener("pageshow", () => document.body.classList.remove("saliendo"));
+
+// Tres clics seguidos en el logo abren el administrador; uno o dos van al inicio
+(() => {
+  let clics = 0, espera;
+  document.addEventListener("click", e => {
+    const logo = e.target.closest && e.target.closest(".marca .logo");
+    if (!logo || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    clearTimeout(espera);
+    if (++clics === 3) { clics = 0; location.href = "admin.html"; return; }
+    espera = setTimeout(() => { clics = 0; location.href = "index.html"; }, 500);
+  }, true);
+})();
