@@ -107,9 +107,9 @@
           "elementos": [
             {
               "tipo": "Media",
-              "titulo": "Título del video 1",
-              "texto": "Descripción breve",
-              "fuente": "",
+              "titulo": "Promocional Instituto Arcos",
+              "texto": "",
+              "fuente": "https://vimeo.com/1259100525?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100"
             },
