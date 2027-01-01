@@ -33,7 +33,7 @@ summary{cursor:pointer;margin-top:6px}
 </style>
 </head>
 <body>
-<h1>Administrador de sitio</h1>
+<h1>Administrador de sitio <small style="font-size:14px">versión 8</small></h1>
 <div class="barra" id="barra"></div>
 <div class="app"><aside id="menu"></aside><main class="lienzo" id="lienzo"></main></div>
 <script>
@@ -155,7 +155,7 @@ function htmlPagina(d,p,ver){
 <title>${esc(p.nombre)} · ${esc(g.nombre)}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=IBM+Plex+Mono&display=swap">
 <link rel="icon" href="favicon.ico"><link rel="manifest" href="sitio.webmanifest"><link rel="stylesheet" href="estilos.css">
-<style>.bloque{max-width:1200px;margin:0 auto;padding:32px 16px}.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px}.bloque img{width:100%}.bloque .marco{overflow:hidden;border:0}.bloque .marco iframe{transform:scale(1.02)}.bloque figcaption{display:flex;flex-direction:column;gap:10px}.bloque figcaption p{margin:0}.rol{font-family:"IBM Plex Mono",monospace;font-size:.85em;opacity:.75}.portada figure{width:100%!important;height:100%}.portada figcaption{display:none}.portada img{width:100%;height:100%;object-fit:cover}@media(max-width:700px){.cols{grid-template-columns:1fr}}</style></head>
+<style>.bloque{max-width:1200px;margin:0 auto;padding:32px 16px}.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px}.bloque img{width:100%}.bloque .marco{overflow:hidden;border:0}.bloque .marco iframe{transform:scale(1.04)}.bloque figcaption{display:flex;flex-direction:column;gap:10px}.bloque figcaption p{margin:0}.rol{font-family:"IBM Plex Mono",monospace;font-size:.85em;opacity:.75}.portada figure{width:100%!important;height:100%}.portada figcaption{display:none}.portada img{width:100%;height:100%;object-fit:cover}@media(max-width:700px){.cols{grid-template-columns:1fr}}</style></head>
 <body><header class="barra"><a class="marca" href="index.html"><img class="logo" src="${esc(ver((g.logo||"media/logo.png").replace(/^\//,"")))}" alt=""><span>${esc(g.nombre)}</span></a><nav aria-label="Principal">${nav}</nav></header>
 <main>${cuerpo}</main><footer>${esc(g.pie)}</footer><script src="sitio.js"><\/script></body></html>`;
 }
