@@ -1,0 +1,455 @@
+{
+  "general": {
+    "nombre": "AlonsoArayaJ",
+    "logo": "media/logo.png",
+    "pie": "© 2026 AlonsoArayaJ"
+  },
+  "paginas": [
+    {
+      "nombre": "Portada",
+      "archivo": "index.html",
+      "secciones": [
+        {
+          "tipo": "Hero",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "",
+              "texto": "",
+              "fuente": "media/portada.mp4",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Formulario",
+          "elementos": [
+            {
+              "tipo": "Formulario de Contacto",
+              "titulo": "",
+              "texto": "",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Videos",
+      "archivo": "videos.html",
+      "secciones": [
+        {
+          "tipo": "Bloque",
+          "titulo": "Registro de Eventos",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Madvanna en La Joya Restaurant - 2017 (Camarógrafo y Edición)",
+              "texto": "Evento organizado por la carrera de Gestión y Producción de Eventos de Instituto Arcos. ",
+              "fuente": "https://vimeo.com/1259100567?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Día del Patrimonio DuocUC 2017 (Camarógrafo y Edición)",
+              "texto": "DuocUC Cousiño abre sus puertas para recibir a público general en el día del Patrimonio.",
+              "fuente": "https://vimeo.com/1259100542?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Softlanding del Valparaíso 3IE (Camarógrafo principal y Edición)",
+              "texto": "Un registro de lo que fue el softlanding de IFValparaíso3IE junto con una consultora mexicana.",
+              "fuente": "https://vimeo.com/1259034338?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "titulo": "Celebraciones Familiares",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 1",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 2",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 3",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "titulo": "Marketing Redes Sociales",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 1",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 2",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 3",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "titulo": "Documental",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 1",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 2",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 3",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "titulo": "Animación",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Animaciones para Documental",
+              "texto": "Como parte de un video documental que habla acerca de la doble excepcionalidad en cuanto a capacidades cognitivas, realicé estas animaciones que intetan explicar como se siente un niño con estas características.",
+              "fuente": "https://vimeo.com/1259038877?fl=ip&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Video Explicativo \"Linkbeat\"",
+              "texto": "Video animado explicativo acerca de un proyecto postulado a CORFO. ",
+              "fuente": "https://vimeo.com/1259038884?fl=ip&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 3",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "titulo": "Ficción",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 1",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 2",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 3",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "titulo": "",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 4",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "titulo": "Experimentación Artística",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 1",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 2",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 3",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "titulo": "",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Título del video 4",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Fotografías",
+      "archivo": "fotografias.html",
+      "secciones": [
+        {
+          "tipo": "Bloque",
+          "titulo": "Eventos",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Título de la fotografía 1",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título de la fotografía 2",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título de la fotografía 3",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "titulo": "",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Título de la fotografía 4",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "titulo": "Celebraciones Familiares",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Título de la fotografía 1",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título de la fotografía 2",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título de la fotografía 3",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "titulo": "",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Título de la fotografía 4",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "titulo": "Proyectos Artísticos o Personales",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Título de la fotografía 1",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título de la fotografía 2",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Título de la fotografía 3",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "titulo": "",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Título de la fotografía 4",
+              "texto": "Descripción breve",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Acerca de mí",
+      "archivo": "acerca.html",
+      "secciones": [
+        {
+          "tipo": "Bloque",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "",
+              "texto": "",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Texto",
+              "titulo": "Acerca de mí",
+              "texto": "Soy Alonso Araya J. Este es un texto de ejemplo: aquí puedes contar a qué te dedicas, qué tipo de proyectos haces y desde dónde trabajas.\n\nTambién puedes sumar tu experiencia, los equipos que usas y algunos clientes o colaboraciones.",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Contacto",
+      "archivo": "index.html#contacto",
+      "secciones": []
+    }
+  ]
+}
