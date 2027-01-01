@@ -47,11 +47,12 @@
           "elementos": [
             {
               "tipo": "Media",
-              "titulo": "Madvanna en La Joya Restaurant - 2017 (Camarógrafo y Edición)",
+              "titulo": "Madvanna en La Joya Restaurant 2017 ",
               "texto": "Evento organizado por la carrera de Gestión y Producción de Eventos de Instituto Arcos. ",
               "fuente": "https://vimeo.com/1259100567?fl=tl&fe=ec",
               "alinear": "izquierda",
-              "ancho": "100"
+              "ancho": "100",
+              "rol": "(Camarógrafo y Edición)"
             },
             {
               "tipo": "Media",
@@ -59,7 +60,8 @@
               "texto": "DuocUC Cousiño abre sus puertas para recibir a público general en el día del Patrimonio.",
               "fuente": "https://vimeo.com/1259100542?fl=tl&fe=ec",
               "alinear": "centro",
-              "ancho": "100"
+              "ancho": "100",
+              "rol": "(Camarógrafo y Edición)"
             },
             {
               "tipo": "Media",
@@ -67,7 +69,8 @@
               "texto": "Un registro de lo que fue el softlanding de IFValparaíso3IE junto con una consultora mexicana.",
               "fuente": "https://vimeo.com/1259034338?fl=tl&fe=ec",
               "alinear": "centro",
-              "ancho": "100"
+              "ancho": "100",
+              "rol": "(Camarógrafo y Edición)"
             }
           ]
         },
@@ -107,11 +110,12 @@
           "elementos": [
             {
               "tipo": "Media",
-              "titulo": "Promocional Instituto Arcos",
-              "texto": "",
+              "titulo": "Promocional Instituto Arcos - 2017",
+              "texto": "Campaña de Instituto Arcos que consistió en 4 videos testimoniales para las carreras de Ilustración, Fotografía, Producción de Eventos y Diseño de Videojuegos. ",
               "fuente": "https://vimeo.com/1259100525?fl=tl&fe=ec",
               "alinear": "centro",
-              "ancho": "100"
+              "ancho": "100",
+              "rol": "Realización y Producción. "
             },
             {
               "tipo": "Media",
