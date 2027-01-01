@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrador de sitio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#fff;color:#111;font:16px/1.4 Bahnschrift,"DIN Alternate",Arial,sans-serif}
+h1{color:#5d6280;font-weight:400;font-size:32px;margin:0 0 16px}
+button,input,select{font:inherit;color:inherit}
+button{background:#8fa0be;border:1px solid #111;border-radius:6px;padding:4px 12px;cursor:pointer}
+.barra2{display:flex;gap:8px;flex-wrap:wrap;padding:8px}
+.app{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+.pag{display:flex;background:#b6c2d9;border:1px solid #111;margin-top:-1px}
+.pag>button{border:0;border-radius:0;background:none;padding:14px 10px}
+.pag>.n{flex:1}
+.pag.on{background:#8fa0be}
+.lienzo{background:#dbd8e3;border:1px solid #111;padding:16px}
+.sec{background:#b6c2d9;border:1px solid #111;padding:16px;margin-top:16px}
+.el{background:#8fa0be;border:1px solid #111;border-radius:10px;padding:12px;margin-top:12px}
+.cab{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cab b{flex:1;font-weight:400}
+[draggable=true]{cursor:grab}
+label{display:block;margin-top:8px}
+input{width:100%;padding:6px}
+summary{cursor:pointer;margin-top:6px}
+.barra{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+@media(max-width:700px){.app{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Administrador de sitio</h1>
+<div class="barra" id="barra"></div>
+<div class="app"><aside id="menu"></aside><main class="lienzo" id="lienzo"></main></div>
+<script>
+const TIPOS_SEC=["Bloque","Hero","Formulario"], TIPOS_EL=["Media","Texto","Formulario de Contacto"];
+const el=(tipo="Media")=>({tipo,titulo:"",texto:"",fuente:"",alinear:"centro",ancho:"100"});
+const sec=(tipo,...elementos)=>({tipo,elementos});
+let datos=null, actual=0, arrastre=null;
+const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(datos))}catch{}};
+const h=(t,p={},...hijos)=>{const e=Object.assign(document.createElement(t),p);e.append(...hijos);return e};
+const boton=(texto,accion,titulo)=>h("button",{type:"button",textContent:texto,title:titulo||texto,onclick:accion});
+const cambiar=()=>{guardar();pintar()};
+const mover=(lista,i,j)=>{if(j<0||j>=lista.length)return;lista.splice(j,0,...lista.splice(i,1));cambiar()};
+const controles=(lista,i)=>[boton("↑",()=>mover(lista,i,i-1),"Subir"),boton("↓",()=>mover(lista,i,i+1),"Bajar"),
+ boton("✕",()=>{if(!this_confirm(lista,i))return},"Borrar")];
+// Borrar pide un segundo clic
+let porBorrar=null;
+function this_confirm(lista,i){
+ const b=event.currentTarget;
+ if(porBorrar!==b){porBorrar=b;b.textContent="¿Borrar?";return false}
+ lista.splice(i,1);actual=Math.min(actual,datos.paginas.length-1);cambiar();return true;
+}
+const arrastrable=(nodo,lista,i)=>{
+ nodo.draggable=true;
+ nodo.ondragstart=e=>{e.stopPropagation();arrastre={lista,i};e.dataTransfer.setData("text","")};
+ nodo.ondragover=e=>{if(arrastre?.lista===lista){e.preventDefault();e.stopPropagation()}};
+ nodo.ondrop=e=>{if(arrastre?.lista!==lista)return;e.preventDefault();e.stopPropagation();mover(lista,arrastre.i,i)};
+ nodo.ondragend=()=>arrastre=null;
+ return nodo;
+};
+const selector=(opciones,valor,alCambiar)=>{
+ const s=h("select",{onchange:()=>{alCambiar(s.value);cambiar()}},...opciones.map(o=>h("option",{textContent:o})));
+ s.value=valor;return s;
+};
+const campo=(nombre,obj,clave)=>{
+ const i=h("input",{value:obj[clave]||"",oninput:()=>{obj[clave]=i.value;guardar()}});
+ return h("label",{},nombre,i);
+};
+const abiertos=new WeakSet();
+function subir(x){
+ const i=h("input",{type:"file",accept:"image/jpeg,image/png,image/webp,video/mp4",onchange:()=>{
+  const f=i.files[0];if(!f)return;
+  const mp4=/\.mp4$/i.test(f.name);
+  if(f.size>(mp4?25:5)*1048576){aviso.textContent="Muy pesado: máximo 5 MB por foto y 25 MB por video.";return}
+  const punto=f.name.lastIndexOf(".");
+  x.fuente="media/"+slug(f.name.slice(0,punto))+f.name.slice(punto).toLowerCase();
+  pendientes.set(x.fuente,f);cambiar();
+ }});
+ return h("label",{},"Subir archivo",i);
+}
+function vistaElemento(x,lista,i){
+ const prop=h("details",{open:abiertos.has(x),ontoggle:()=>prop.open?abiertos.add(x):abiertos.delete(x)},
+  h("summary",{textContent:"Propiedades"}),campo("Título",x,"titulo"),campo("Descripción",x,"texto"),campo("Archivo o enlace",x,"fuente"),subir(x),
+  h("label",{},"Alinear ",selector(["izquierda","centro","derecha"],x.alinear,v=>x.alinear=v)),
+  h("label",{},"Ancho (%) ",selector(["50","75","100"],x.ancho,v=>x.ancho=v)));
+ // Mientras se escribe, no se arrastra el bloque
+ const caja=h("div",{className:"el"},h("div",{className:"cab"},
+  h("b",{},["Izquierda","Medio","Derecha"][i]+": ",selector(TIPOS_EL,x.tipo,v=>x.tipo=v)),...controles(lista,i)),prop);
+ arrastrable(caja,lista,i);
+ prop.onpointerenter=()=>{caja.draggable=false;caja.closest(".sec").draggable=false};
+ prop.onpointerleave=()=>{caja.draggable=true;caja.closest(".sec").draggable=true};
+ return caja;
+}
+function pintar(){
+ porBorrar=null;
+ const ps=datos.paginas, p=ps[actual];
+ const nueva=h("input",{placeholder:"Nombre de la página"});
+ const agregarPag=()=>{if(!nueva.value.trim())return nueva.focus();const n=nueva.value.trim();let a=slug(n)+".html";if(ps.some(q=>q.archivo===a)||a==="admin.html")a=slug(n)+"-"+Date.now()+".html";ps.push({nombre:n,archivo:a,secciones:[]});actual=ps.length-1;cambiar()};
+ document.getElementById("menu").replaceChildren(h("p",{textContent:"Menú"}),
+  ...ps.map((pg,i)=>arrastrable(h("div",{className:"pag"+(i===actual?" on":"")},
+   h("button",{className:"n",textContent:pg.nombre,onclick:()=>{actual=i;pintar()}}),...controles(ps,i)),ps,i)),
+  h("p",{},nueva),boton("+ Agregar página",agregarPag));
+ const lienzo=document.getElementById("lienzo");
+ if(!p)return lienzo.replaceChildren("Agrega una página para empezar.");
+ lienzo.replaceChildren(boton("+ Agregar sección",()=>{p.secciones.push(sec("Bloque"));cambiar()}),
+  ...p.secciones.map((s,i)=>{
+   const mas=boton("+ Agregar elemento",()=>{s.elementos.push(el());cambiar()});
+   if(s.elementos.length>=3){mas.disabled=true;mas.textContent="Sección completa (3 de 3)"}
+   return arrastrable(h("div",{className:"sec"},h("div",{className:"cab"},
+    h("b",{},"Tipo de sección: ",selector(TIPOS_SEC,s.tipo,v=>s.tipo=v)),...controles(p.secciones,i)),
+    campo("Título de la sección",s,"titulo"),mas,...s.elementos.map((x,j)=>vistaElemento(x,s.elementos,j))),p.secciones,i);
+  }));
+}
+const REPO="alonsoarayaj/Portafolio-Alonso-Araya", RAMA="main", CLAVE="cms2";
+const pendientes=new Map(); // archivos elegidos que aún no se publican
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slug=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"pagina";
+const FORM=`<section class="contacto" id="contacto"><h1 data-texto="contacto.titulo">Contacto</h1><p data-texto="contacto.texto"></p>
+<form id="formulario"><label for="nombre">Nombre</label><input id="nombre" name="nombre" required><label for="correo">Correo</label><input id="correo" name="correo" type="email" required>
+<label for="tema">Temas de consulta</label><select id="tema" name="tema" required><option value="">Selecciona un tema</option>${["Consulta","Asesoría audiovisual","Sugerencias","Proyectos","Reclamos","Educación y Talleres","Otros motivos"].map(o=>`<option>${o}</option>`).join("")}</select>
+<label for="asunto">Asunto</label><input id="asunto" name="asunto"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="4" required></textarea><button type="submit">Enviar mensaje</button><p id="estado" role="status"></p></form></section>`;
+
+function htmlElemento(x,tipoSec,ver){
+ if(x.tipo==="Formulario de Contacto")return FORM;
+ const src=ver(x.fuente.replace(/^\//,"")), yt=x.fuente.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
+ let m="";
+ if(x.tipo==="Media"){
+  if(yt)m=`<div class="marco"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${esc(x.titulo)}" allowfullscreen></iframe></div>`;
+  else if(/\.mp4$/i.test(x.fuente))m=tipoSec==="Hero"?`<video src="${esc(src)}" autoplay muted loop playsinline></video>`:`<div class="marco"><video src="${esc(src)}" controls preload="metadata"></video></div>`;
+  else if(x.fuente)m=`<img src="${esc(src)}" alt="${esc(x.titulo)}">`;
+  else m=`<div class="marco">Sin archivo</div>`;
+ }
+ const pie=(x.titulo?`<strong>${esc(x.titulo)}</strong>`:"")+(x.texto?`<p>${esc(x.texto)}</p>`:"");
+ return `<figure style="text-align:${({izquierda:"left",centro:"center",derecha:"right"})[x.alinear]};width:${+x.ancho}%;justify-self:${({izquierda:"start",centro:"center",derecha:"end"})[x.alinear]}">${m}<figcaption>${pie}</figcaption></figure>`;
+}
+function htmlPagina(d,p,ver){
+ const nav=d.paginas.map(q=>`<a href="${esc(q.archivo)}"${q===p?' aria-current="page"':""}>${esc(q.nombre==="Portada"?"Inicio":q.nombre)}</a>`).join("");
+ const cuerpo=p.secciones.map(s=>{
+  const els=s.elementos.map(x=>htmlElemento(x,s.tipo,ver)).join("");
+  if(s.tipo==="Hero")return `<section class="portada">${els}</section>`;
+  if(s.tipo==="Formulario")return els;
+  return `<section class="bloque">${s.titulo?`<h2>${esc(s.titulo)}</h2>`:""}<div class="cols" style="--n:${s.elementos.length||1}">${els}</div></section>`;
+ }).join("\n");
+ const g=d.general;
+ return `<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.nombre)} · ${esc(g.nombre)}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap">
+<link rel="icon" href="favicon.ico"><link rel="manifest" href="sitio.webmanifest"><link rel="stylesheet" href="estilos.css">
+<style>.bloque{max-width:1200px;margin:0 auto;padding:32px 16px}.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px}.bloque img{width:100%}.portada figure{width:100%!important;height:100%}.portada figcaption{display:none}.portada img{width:100%;height:100%;object-fit:cover}@media(max-width:700px){.cols{grid-template-columns:1fr}}</style></head>
+<body><header class="barra"><a class="marca" href="index.html"><img class="logo" src="${esc(ver((g.logo||"media/logo.png").replace(/^\//,"")))}" alt=""><span>${esc(g.nombre)}</span></a><nav aria-label="Principal">${nav}</nav></header>
+<main>${cuerpo}</main><footer>${esc(g.pie)}</footer><script src="sitio.js"><\/script></body></html>`;
+}
+// Convierte tu contenido.json actual en bloques (máximo 3 por sección)
+function importar(c){
+ const m=(fuente="",titulo="",texto="")=>({...el(),fuente,titulo,texto});
+ const filas=(cats=[])=>cats.flatMap(k=>{const r=[];for(let i=0;i<k.elementos.length;i+=3)r.push({tipo:"Bloque",titulo:i?"":k.subtitulo,elementos:k.elementos.slice(i,i+3).map(e=>m(e.youtube||e.archivo,e.titulo,e.detalle))});return r});
+ const pg=(nombre,archivo,secciones)=>({nombre,archivo,secciones});
+ return {general:c.general,paginas:[
+  pg("Portada","index.html",[sec("Hero",m(c.portada?.video)),sec("Formulario",el("Formulario de Contacto"))]),
+  pg("Videos","videos.html",filas(c.videos?.categorias)),pg("Fotografías","fotografias.html",filas(c.fotos?.categorias)),
+  pg("Acerca de mí","acerca.html",[sec("Bloque",m(c.acerca?.foto),{...el("Texto"),titulo:c.acerca?.titulo||"",texto:c.acerca?.texto||""})]),
+  pg("Contacto","index.html#contacto",[])]};
+}
+async function cargar(){
+ try{datos=JSON.parse(localStorage.getItem(CLAVE))}catch{}
+ for(const url of datos?[]:[`https://raw.githubusercontent.com/${REPO}/${RAMA}/paginas.json`,`https://raw.githubusercontent.com/${REPO}/${RAMA}/contenido.json`]){
+  try{const r=await fetch(url,{cache:"no-cache"});if(r.ok){const j=await r.json();datos=j.paginas?j:importar(j);break}}catch{}
+ }
+ if(datos)pintar();else aviso.textContent="No pude leer tu sitio desde GitHub. Revisa tu conexión y recarga.";
+}
+function probar(){
+ const urls=new Map([...pendientes].map(([k,f])=>[k,URL.createObjectURL(f)]));
+ const marco=h("iframe",{style:"flex:1;border:0;background:#000"});
+ const ver=r=>urls.get(r)||r;
+ const abrir=i=>{
+  const doc=htmlPagina(datos,datos.paginas[i],ver).replace('<script src="sitio.js"><\/script>',"").replace("<head>",`<head><base href="${location.href}">`);
+  marco.srcdoc=doc;
+ };
+ const capa=h("div",{style:"position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;z-index:9"});
+ capa.append(h("div",{className:"barra2"},...datos.paginas.map((p,i)=>p.archivo.includes("#")?"":boton(p.nombre,()=>abrir(i))),boton("Cerrar prueba",()=>capa.remove())),marco);
+ document.body.append(capa);abrir(actual);
+}
+const token=h("input",{type:"password",placeholder:"Token de GitHub"});
+async function api(ruta,cuerpo,metodo){
+ const r=await fetch(`https://api.github.com/repos/${REPO}/git/${ruta}`,{method:metodo||(cuerpo?"POST":"GET"),cache:"no-store",headers:{Authorization:"Bearer "+token.value.trim(),Accept:"application/vnd.github+json"},body:cuerpo&&JSON.stringify(cuerpo)});
+ if(!r.ok)throw new Error("GitHub respondió "+r.status);
+ return r.json();
+}
+const base64=f=>new Promise((ok,mal)=>{const l=new FileReader();l.onload=()=>ok(l.result.split(",")[1]);l.onerror=mal;l.readAsDataURL(f)});
+let seguro=false;
+async function publicar(e){
+ const b=e.currentTarget;
+ if(!token.value.trim()){aviso.textContent="Pega tu token para publicar.";return token.focus()}
+ if(!seguro){seguro=true;b.textContent="Confirmar publicación";return}
+ seguro=false;b.disabled=true;aviso.textContent="Publicando…";
+ try{
+  const cabeza=(await api("ref/heads/"+RAMA)).object.sha;
+  const arbol=(await api("commits/"+cabeza)).tree.sha;
+  const texto=(path,content)=>({path,content,mode:"100644",type:"blob"});
+  const tree=[texto("paginas.json",JSON.stringify(datos,null,2)),...datos.paginas.filter(p=>!p.archivo.includes("#")).map(p=>texto(p.archivo,htmlPagina(datos,p,r=>r)))];
+  for(const [path,f] of pendientes){const blob=await api("blobs",{content:await base64(f),encoding:"base64"});tree.push({path,sha:blob.sha,mode:"100644",type:"blob"})}
+  const t=await api("trees",{base_tree:arbol,tree});
+  const c=await api("commits",{message:"Actualiza el sitio desde el administrador",tree:t.sha,parents:[cabeza]});
+  await api("refs/heads/"+RAMA,{sha:c.sha},"PATCH");
+  pendientes.clear();aviso.textContent="Publicado. El sitio se actualiza en uno o dos minutos.";
+ }catch(err){aviso.textContent="No se publicó. "+err.message+". Revisa el token y sus permisos."}
+ b.disabled=false;b.textContent="Publicar";
+}
+const aviso=h("span");
+document.getElementById("barra").append(boton("Probar diseño",probar),token,boton("Publicar",publicar),aviso);
+cargar();
+</script>
+</body>
+</html>
