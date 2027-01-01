@@ -11,6 +11,9 @@ h1{color:#5d6280;font-weight:400;font-size:32px;margin:0 0 16px}
 button,input,select{font:inherit;color:inherit}
 button{background:#8fa0be;border:1px solid #111;border-radius:6px;padding:4px 12px;cursor:pointer}
 .barra2{display:flex;gap:8px;flex-wrap:wrap;padding:8px}
+#barra{flex-direction:column;align-items:flex-end;gap:12px}
+.acciones{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}
+.azul{background:#1d5fbf;color:#fff}.ambar{background:#f2b134;color:#111}.verde{background:#1e7d43;color:#fff}
 .app{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
 .pag{display:flex;background:#b6c2d9;border:1px solid #111;margin-top:-1px}
 .pag>button{border:0;border-radius:0;background:none;padding:14px 10px}
@@ -230,7 +233,8 @@ async function recuperar(){
  try{for(const [k,f] of await almacen("readonly",a=>a.get("pendientes"))||[])pendientes.set(k,f)}catch{}
 }
 const aviso=h("span");
-document.getElementById("barra").append(boton("Guardar cambios",guardarCambios),boton("Probar diseño",probar),token,boton("Publicar",publicar),aviso);
+const pintado=(b,color)=>{b.className=color;return b};
+document.getElementById("barra").append(token,h("div",{className:"acciones"},pintado(boton("Guardar cambios",guardarCambios),"azul"),pintado(boton("Probar diseño",probar),"ambar"),pintado(boton("Publicar",publicar),"verde")),aviso);
 recuperar().then(cargar);
 </script>
 </body>
