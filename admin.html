@@ -127,7 +127,10 @@ function htmlElemento(x,tipoSec,ver){
  const src=ver(x.fuente.replace(/^\//,"")), yt=x.fuente.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
  let m="";
  if(x.tipo==="Media"){
-  if(yt)m=`<div class="marco"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${esc(x.titulo)}" allowfullscreen></iframe></div>`;
+  const vim=x.fuente.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/), drive=x.fuente.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
+  const inc=yt?"https://www.youtube-nocookie.com/embed/"+yt[1]:vim?"https://player.vimeo.com/video/"+vim[1]+(vim[2]?"?h="+vim[2]:""):drive?`https://drive.google.com/file/d/${drive[1]}/preview`:"";
+  if(inc)m=`<div class="marco"><iframe src="${inc}" title="${esc(x.titulo)}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+  else if(/^https?:/i.test(x.fuente)&&!/\.(jpe?g|png|webp|gif|mp4)(\?|$)/i.test(x.fuente))m=`<div class="marco"><a href="${esc(x.fuente)}" target="_blank" rel="noopener">Ver video</a></div>`;
   else if(/\.mp4$/i.test(x.fuente))m=tipoSec==="Hero"?`<video src="${esc(src)}" autoplay muted loop playsinline></video>`:`<div class="marco"><video src="${esc(src)}" controls preload="metadata"></video></div>`;
   else if(x.fuente)m=`<img src="${esc(src)}" alt="${esc(x.titulo)}">`;
   else m=`<div class="marco">Sin archivo</div>`;
