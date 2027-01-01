@@ -208,13 +208,30 @@ async function publicar(e){
   const t=await api("trees",{base_tree:arbol,tree});
   const c=await api("commits",{message:"Actualiza el sitio desde el administrador",tree:t.sha,parents:[cabeza]});
   await api("refs/heads/"+RAMA,{sha:c.sha},"PATCH");
-  pendientes.clear();aviso.textContent="Publicado. El sitio se actualiza en uno o dos minutos.";
+  pendientes.clear();await almacen("readwrite",a=>a.delete("pendientes")).catch(()=>{});aviso.textContent="Publicado. El sitio se actualiza en uno o dos minutos.";
  }catch(err){aviso.textContent="No se publicó. "+err.message+". Revisa el token y sus permisos."}
  b.disabled=false;b.textContent="Publicar";
 }
+// Los archivos pendientes se guardan en la base de datos del navegador
+const almacen=(modo,accion)=>new Promise((ok,mal)=>{
+ const abrir=indexedDB.open("cms",1);
+ abrir.onupgradeneeded=()=>abrir.result.createObjectStore("archivos");
+ abrir.onerror=()=>mal(abrir.error);
+ abrir.onsuccess=()=>{const t=abrir.result.transaction("archivos",modo),r=accion(t.objectStore("archivos"));t.oncomplete=()=>{abrir.result.close();ok(r.result)};t.onerror=t.onabort=()=>mal(t.error)};
+});
+async function guardarCambios(){
+ try{
+  localStorage.setItem(CLAVE,JSON.stringify(datos));
+  await almacen("readwrite",a=>a.put([...pendientes],"pendientes"));
+  aviso.textContent="Cambios guardados en este navegador. El sitio cambia recién al publicar.";
+ }catch{aviso.textContent="No se pudieron guardar los cambios en este navegador."}
+}
+async function recuperar(){
+ try{for(const [k,f] of await almacen("readonly",a=>a.get("pendientes"))||[])pendientes.set(k,f)}catch{}
+}
 const aviso=h("span");
-document.getElementById("barra").append(boton("Probar diseño",probar),token,boton("Publicar",publicar),aviso);
-cargar();
+document.getElementById("barra").append(boton("Guardar cambios",guardarCambios),boton("Probar diseño",probar),token,boton("Publicar",publicar),aviso);
+recuperar().then(cargar);
 </script>
 </body>
 </html>
