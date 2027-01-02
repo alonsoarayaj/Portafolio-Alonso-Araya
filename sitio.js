@@ -150,3 +150,37 @@ addEventListener("pageshow", () => document.body.classList.remove("saliendo"));
     espera = setTimeout(() => { clics = 0; location.href = "index.html"; }, 500);
   }, true);
 })();
+
+// Videos de Vimeo: miniatura limpia; el reproductor aparece al hacer clic
+(() => {
+  const estilo = document.createElement("style");
+  estilo.textContent = ".tapa{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000 center/cover no-repeat;cursor:pointer}" +
+    ".tapa span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:24px;line-height:64px;opacity:0;transition:opacity .2s}" +
+    ".tapa:hover span,.tapa:focus-visible span{opacity:1}@media(hover:none){.tapa span{opacity:.85}}";
+  document.head.append(estilo);
+  document.querySelectorAll('.marco iframe[src*="player.vimeo.com/video/"]').forEach(async video => {
+    const url = new URL(video.src);
+    const id = url.pathname.split("/").pop(), clave = url.searchParams.get("h");
+    try {
+      const pagina = "https://vimeo.com/" + id + (clave ? "/" + clave : "");
+      const r = await fetch("https://vimeo.com/api/oembed.json?width=960&url=" + encodeURIComponent(pagina));
+      if (!r.ok) return; // si Vimeo no entrega la miniatura, queda el reproductor normal
+      const { thumbnail_url } = await r.json();
+      if (!thumbnail_url) return;
+      const tapa = document.createElement("button");
+      tapa.type = "button";
+      tapa.className = "tapa";
+      tapa.setAttribute("aria-label", "Reproducir " + video.title);
+      tapa.style.backgroundImage = `url("${thumbnail_url}")`;
+      tapa.innerHTML = "<span>▶</span>";
+      tapa.onclick = () => {
+        video.allow = "autoplay; fullscreen; picture-in-picture";
+        url.searchParams.set("autoplay", "1");
+        video.src = url.href;
+        tapa.remove();
+      };
+      video.parentElement.style.position = "relative";
+      video.parentElement.append(tapa);
+    } catch {}
+  });
+})();
