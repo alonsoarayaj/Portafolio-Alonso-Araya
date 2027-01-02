@@ -80,7 +80,7 @@
             {
               "tipo": "Media",
               "titulo": "Evento Escalada HardMoves - Tornamesa",
-              "rol": "Realización",
+              "rol": "Realización audiovisual",
               "texto": "Registro de evento de escalada en sector Tornamesa Barón en Valparaíso.",
               "fuente": "https://vimeo.com/1259100552?fl=tl&fe=ec",
               "alinear": "centro",
@@ -89,8 +89,8 @@
             {
               "tipo": "Media",
               "titulo": "Evento Dona Barcelona",
-              "rol": "Es un evento gestionado por los alumnos de Producción de Eventos de Instituto Arcos Viña, que gestionan un evento para una marca local de ropa europea, Dona Barcelona.",
-              "texto": "",
+              "rol": "Realización audiovisual",
+              "texto": "Es un evento gestionado por los alumnos de Producción de Eventos de Instituto Arcos Viña, que gestionan un evento para una marca local de ropa europea, Dona Barcelona.",
               "fuente": "https://vimeo.com/1259100543?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100"
@@ -98,7 +98,7 @@
             {
               "tipo": "Media",
               "titulo": "Registro Festival de los Cerros ",
-              "rol": "Realización",
+              "rol": "Realización audiovisual",
               "texto": "Como parte del medio digital Seekr, asistimos a este evento comunitario en los cerros de Viña del Mar.",
               "fuente": "https://vimeo.com/1259100551?fl=tl&fe=ec",
               "alinear": "centro",
@@ -189,7 +189,8 @@
               "texto": "Video animado explicativo acerca de un proyecto postulado a CORFO. ",
               "fuente": "https://vimeo.com/1259038884?fl=ip&fe=ec",
               "alinear": "centro",
-              "ancho": "100"
+              "ancho": "100",
+              "rol": "Realización"
             },
             {
               "tipo": "Media",
@@ -226,7 +227,7 @@
               "tipo": "Media",
               "titulo": "Promocional Pausas Activas - 2021",
               "rol": "Realización Audiovisual",
-              "texto": "Registro audiovisual de servicios de pausa activa prestado al interior de empresas.",
+              "texto": "Registro audiovisual de servicios de pausa activa prestado al interior de empresas para prompocionar por RRSS y usar en el sitio web.",
               "fuente": "https://vimeo.com/1259100578?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100"
@@ -272,7 +273,7 @@
           "elementos": [
             {
               "tipo": "Media",
-              "titulo": "Pandemia",
+              "titulo": "Cuarentena",
               "texto": "El encierro durante la pandemia nos impulsó a hacer una obra colaborativa con amigues creativo y con distintas versiones finales. Esta es la mía.",
               "fuente": "https://vimeo.com/1259100539?fl=tl&fe=ec",
               "alinear": "centro",
@@ -290,13 +291,47 @@
             },
             {
               "tipo": "Media",
-              "titulo": "Título del video 3",
-              "texto": "Descripción breve",
+              "titulo": "Parque Cultural Valparaíso",
+              "texto": "Experimento de formato de micronota para redes sociales.",
+              "fuente": "https://vimeo.com/1259100569?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100",
+              "rol": "Realización Audiovisual"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Spot \"Lunática\"",
+              "rol": "Dirección Audiovisual",
+              "texto": "Spot grabado en vertical para ser colocado en pantalla afuera de una tienda de vestuario ubicada al interior de un mall. ",
+              "fuente": "https://vimeo.com/1259100595?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Reel Xopaipa",
+              "rol": "Realización",
+              "texto": "Breve video para RR.SS mostrando el proceso productivo del emprendimiento Xopaipa, masas de sopaipillas gourmet selladas al vacío.",
+              "fuente": "https://vimeo.com/1259038920?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "",
+              "rol": "",
+              "texto": "",
               "fuente": "",
               "alinear": "centro",
               "ancho": "100"
             }
-          ]
+          ],
+          "titulo": "Contenido Vertical"
         },
         {
           "tipo": "Bloque",
