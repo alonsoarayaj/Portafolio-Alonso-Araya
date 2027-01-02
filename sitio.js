@@ -154,7 +154,7 @@ addEventListener("pageshow", () => document.body.classList.remove("saliendo"));
 // Videos de Vimeo: miniatura limpia; el reproductor aparece al hacer clic
 (() => {
   const estilo = document.createElement("style");
-  estilo.textContent = ".tapa{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000 center/cover no-repeat;cursor:pointer}" +
+  estilo.textContent = ".marco iframe{color-scheme:normal}.tapa{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000 center/cover no-repeat;cursor:pointer}" +
     ".tapa span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:24px;line-height:64px;opacity:0;transition:opacity .2s}" +
     ".tapa:hover span,.tapa:focus-visible span{opacity:1}@media(hover:none){.tapa span{opacity:.85}}";
   document.head.append(estilo);
@@ -165,7 +165,9 @@ addEventListener("pageshow", () => document.body.classList.remove("saliendo"));
       const pagina = "https://vimeo.com/" + id + (clave ? "/" + clave : "");
       const r = await fetch("https://vimeo.com/api/oembed.json?width=960&url=" + encodeURIComponent(pagina));
       if (!r.ok) return; // si Vimeo no entrega la miniatura, queda el reproductor normal
-      const { thumbnail_url } = await r.json();
+      const { thumbnail_url, width, height } = await r.json();
+      // Video vertical: marco 9:16 centrado, sin franjas a los lados
+      if (height > width) Object.assign(video.parentElement.style, { aspectRatio: width + " / " + height, width: "100%", maxWidth: "320px", marginInline: "auto" });
       if (!thumbnail_url) return;
       const tapa = document.createElement("button");
       tapa.type = "button";
