@@ -158,6 +158,26 @@ addEventListener("pageshow", () => document.body.classList.remove("saliendo"));
     ".tapa span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:24px;line-height:64px;opacity:0;transition:opacity .2s}" +
     ".tapa:hover span,.tapa:focus-visible span{opacity:1}@media(hover:none){.tapa span{opacity:.85}}";
   document.head.append(estilo);
+  function tapar(video, url, imagen) {
+    const tapa = document.createElement("button");
+    tapa.type = "button";
+    tapa.className = "tapa";
+    tapa.setAttribute("aria-label", "Reproducir " + video.title);
+    tapa.style.backgroundImage = `url("${imagen}")`;
+    tapa.innerHTML = "<span>▶</span>";
+    tapa.onclick = () => {
+      video.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+      url.searchParams.set("autoplay", "1");
+      video.src = url.href;
+      tapa.remove();
+    };
+    video.parentElement.style.position = "relative";
+    video.parentElement.append(tapa);
+  }
+  document.querySelectorAll('.marco iframe[src*="youtube-nocookie.com/embed/"]').forEach(video => {
+    const url = new URL(video.src);
+    tapar(video, url, "https://i.ytimg.com/vi/" + url.pathname.split("/").pop() + "/hqdefault.jpg");
+  });
   document.querySelectorAll('.marco iframe[src*="player.vimeo.com/video/"]').forEach(async video => {
     const url = new URL(video.src);
     const id = url.pathname.split("/").pop(), clave = url.searchParams.get("h");
@@ -169,20 +189,7 @@ addEventListener("pageshow", () => document.body.classList.remove("saliendo"));
       // Video vertical: marco 9:16 centrado, sin franjas a los lados
       if (height > width) Object.assign(video.parentElement.style, { aspectRatio: width + " / " + height, width: "100%", maxWidth: "320px", marginInline: "auto" });
       if (!thumbnail_url) return;
-      const tapa = document.createElement("button");
-      tapa.type = "button";
-      tapa.className = "tapa";
-      tapa.setAttribute("aria-label", "Reproducir " + video.title);
-      tapa.style.backgroundImage = `url("${thumbnail_url}")`;
-      tapa.innerHTML = "<span>▶</span>";
-      tapa.onclick = () => {
-        video.allow = "autoplay; fullscreen; picture-in-picture";
-        url.searchParams.set("autoplay", "1");
-        video.src = url.href;
-        tapa.remove();
-      };
-      video.parentElement.style.position = "relative";
-      video.parentElement.append(tapa);
+      tapar(video, url, thumbnail_url);
     } catch {}
   });
 })();
