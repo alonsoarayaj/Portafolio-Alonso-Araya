@@ -76,29 +76,31 @@
         },
         {
           "tipo": "Bloque",
-          "titulo": "Celebraciones Familiares",
           "elementos": [
             {
               "tipo": "Media",
-              "titulo": "Título del video 1",
-              "texto": "Descripción breve",
-              "fuente": "",
+              "titulo": "Evento Escalada HardMoves - Tornamesa",
+              "rol": "Realización audiovisual",
+              "texto": "Registro de evento de escalada en sector Tornamesa Barón en Valparaíso.",
+              "fuente": "https://vimeo.com/1259100552?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100"
             },
             {
               "tipo": "Media",
-              "titulo": "Título del video 2",
-              "texto": "Descripción breve",
-              "fuente": "",
+              "titulo": "Evento Dona Barcelona",
+              "rol": "Realización audiovisual",
+              "texto": "Es un evento gestionado por los alumnos de Producción de Eventos de Instituto Arcos Viña, que gestionan un evento para una marca local de ropa europea, Dona Barcelona.",
+              "fuente": "https://vimeo.com/1259100543?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100"
             },
             {
               "tipo": "Media",
-              "titulo": "Título del video 3",
-              "texto": "Descripción breve",
-              "fuente": "",
+              "titulo": "Registro Festival de los Cerros ",
+              "rol": "Realización audiovisual",
+              "texto": "Como parte del medio digital Seekr, asistimos a este evento comunitario en los cerros de Viña del Mar.",
+              "fuente": "https://vimeo.com/1259100551?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100"
             }
@@ -151,11 +153,12 @@
             },
             {
               "tipo": "Media",
-              "titulo": "Título del video 2",
+              "titulo": "DBO: Daniela Bertolini O'Ryan",
               "texto": "Descripción breve",
-              "fuente": "",
+              "fuente": "https://vimeo.com/1259100524?fl=ip&fe=ec",
               "alinear": "centro",
-              "ancho": "100"
+              "ancho": "100",
+              "rol": "Realización"
             },
             {
               "tipo": "Media",
@@ -186,7 +189,8 @@
               "texto": "Video animado explicativo acerca de un proyecto postulado a CORFO. ",
               "fuente": "https://vimeo.com/1259038884?fl=ip&fe=ec",
               "alinear": "centro",
-              "ancho": "100"
+              "ancho": "100",
+              "rol": "Realización"
             },
             {
               "tipo": "Media",
@@ -197,6 +201,39 @@
               "ancho": "100"
             }
           ]
+        },
+        {
+          "tipo": "Bloque",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Demostración Grúa Personal",
+              "rol": "Realización",
+              "texto": "Registro de un producto en funcionamiento en tiempo real y un video demostrativo y promocional del producto y la marca Harnes.",
+              "fuente": "https://vimeo.com/1259100553?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Video Promocional Agencia Visceral",
+              "rol": "Dirección Audiovisual",
+              "texto": "Este video es un showcase de distintos productos y servicios publicitarios que la agencia Visceral ofrece a las marcas con las que trabaja.",
+              "fuente": "https://vimeo.com/1259100585?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Promocional Pausas Activas - 2021",
+              "rol": "Realización Audiovisual",
+              "texto": "Registro audiovisual de servicios de pausa activa prestado al interior de empresas para prompocionar por RRSS y usar en el sitio web.",
+              "fuente": "https://vimeo.com/1259100578?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ],
+          "titulo": "Videos para Emprendedores"
         },
         {
           "tipo": "Bloque",
@@ -204,20 +241,21 @@
           "elementos": [
             {
               "tipo": "Media",
-              "titulo": "El sentido de educar",
+              "titulo": "El Sentido deEducar",
               "texto": "Esta obra dirigida por Josefa Vera es el resultado de una evaluación grupal en la asignatura de Fundamentos Filosóficos y Sociales de la Educación, en la carrera de Pedagogía en Castellano y Comunicación de la PUCV.",
               "fuente": "https://vimeo.com/1259100526?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100",
-              "rol": "Producción ejecutiva, dirección de fotografía y edición."
+              "rol": "Producción Ejecutiva, Dirección de fotografía y Edición."
             },
             {
               "tipo": "Media",
-              "titulo": "Título del video 2",
-              "texto": "Descripción breve",
-              "fuente": "",
+              "titulo": "La Corteza de Acacia",
+              "texto": "Cortometraje autogestionado y dirigido por PazValentina. ",
+              "fuente": "https://www.youtube.com/watch?v=SoMxAPClOHA",
               "alinear": "centro",
-              "ancho": "100"
+              "ancho": "100",
+              "rol": "Producción Ejecutiva, Dirección de Fotografía, Edición"
             },
             {
               "tipo": "Media",
@@ -231,11 +269,11 @@
         },
         {
           "tipo": "Bloque",
-          "titulo": "Experimentación Artística",
+          "titulo": "Experimentos y Prototipos",
           "elementos": [
             {
               "tipo": "Media",
-              "titulo": "Pandemia",
+              "titulo": "Cuarentena",
               "texto": "El encierro durante la pandemia nos impulsó a hacer una obra colaborativa con amigues creativo y con distintas versiones finales. Esta es la mía.",
               "fuente": "https://vimeo.com/1259100539?fl=tl&fe=ec",
               "alinear": "centro",
@@ -244,21 +282,56 @@
             },
             {
               "tipo": "Media",
-              "titulo": "Título del video 2",
-              "texto": "Descripción breve",
-              "fuente": "",
+              "titulo": "Prototipo Visual Pantallas",
+              "texto": "Este video es un prototipo visual de una propuesta de instalación de un sistema de pantallas para marketing.",
+              "fuente": "https://vimeo.com/107502361?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100",
+              "rol": "Realizador"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Parque Cultural Valparaíso",
+              "texto": "Experimento de formato de micronota para redes sociales.",
+              "fuente": "https://vimeo.com/1259100569?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100",
+              "rol": "Realización Audiovisual"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Spot \"Lunática\"",
+              "rol": "Dirección Audiovisual",
+              "texto": "Spot grabado en vertical para ser colocado en pantalla afuera de una tienda de vestuario ubicada al interior de un mall. ",
+              "fuente": "https://vimeo.com/1259100595?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100"
             },
             {
               "tipo": "Media",
-              "titulo": "Título del video 3",
-              "texto": "Descripción breve",
+              "titulo": "Reel Xopaipa",
+              "rol": "Realización",
+              "texto": "Breve video para RR.SS mostrando el proceso productivo del emprendimiento Xopaipa, masas de sopaipillas gourmet selladas al vacío.",
+              "fuente": "https://vimeo.com/1259038920?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "",
+              "rol": "",
+              "texto": "",
               "fuente": "",
               "alinear": "centro",
               "ancho": "100"
             }
-          ]
+          ],
+          "titulo": "Contenido Vertical"
         },
         {
           "tipo": "Bloque",
