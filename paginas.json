@@ -56,21 +56,21 @@
             },
             {
               "tipo": "Media",
-              "titulo": "Día del Patrimonio DuocUC 2017 (Camarógrafo y Edición)",
+              "titulo": "Día del Patrimonio DuocUC 2017",
               "texto": "DuocUC Cousiño abre sus puertas para recibir a público general en el día del Patrimonio.",
               "fuente": "https://vimeo.com/1259100542?fl=tl&fe=ec",
-              "alinear": "centro",
+              "alinear": "izquierda",
               "ancho": "100",
               "rol": "(Camarógrafo y Edición)"
             },
             {
               "tipo": "Media",
-              "titulo": "Softlanding del Valparaíso 3IE (Camarógrafo principal y Edición)",
+              "titulo": "Softlanding del Valparaíso 3IE ",
               "texto": "Un registro de lo que fue el softlanding de IFValparaíso3IE junto con una consultora mexicana.",
               "fuente": "https://vimeo.com/1259034338?fl=tl&fe=ec",
-              "alinear": "centro",
+              "alinear": "izquierda",
               "ancho": "100",
-              "rol": "(Camarógrafo y Edición)"
+              "rol": "(Camarógrafo principal y Edición)"
             }
           ]
         },
@@ -119,7 +119,7 @@
             },
             {
               "tipo": "Media",
-              "titulo": "Título del video 2",
+              "titulo": "Miss Derby 2018",
               "texto": "Descripción breve",
               "fuente": "",
               "alinear": "centro",
