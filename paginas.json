@@ -121,11 +121,12 @@
             },
             {
               "tipo": "Media",
-              "titulo": "Título del video 2",
+              "titulo": "DBO: Daniela Bertolini O'Ryan",
               "texto": "Descripción breve",
-              "fuente": "",
+              "fuente": "https://vimeo.com/1259100524?fl=ip&fe=ec",
               "alinear": "centro",
-              "ancho": "100"
+              "ancho": "100",
+              "rol": "Realización"
             },
             {
               "tipo": "Media",
@@ -170,6 +171,39 @@
         },
         {
           "tipo": "Bloque",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Demostración Grúa Personal",
+              "rol": "Realización",
+              "texto": "Registro de un producto en funcionamiento en tiempo real y un video demostrativo y promocional del producto y la marca.",
+              "fuente": "https://vimeo.com/1259100553?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "",
+              "rol": "",
+              "texto": "",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "",
+              "rol": "",
+              "texto": "",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ],
+          "titulo": "Videos para Emprendedores"
+        },
+        {
+          "tipo": "Bloque",
           "titulo": "Ficción",
           "elementos": [
             {
@@ -202,7 +236,7 @@
         },
         {
           "tipo": "Bloque",
-          "titulo": "Experimentación Artística",
+          "titulo": "Experimentos y Prototipos",
           "elementos": [
             {
               "tipo": "Media",
@@ -215,11 +249,12 @@
             },
             {
               "tipo": "Media",
-              "titulo": "Título del video 2",
-              "texto": "Descripción breve",
-              "fuente": "",
+              "titulo": "Prototipo Visual Pantallas",
+              "texto": "Este video es un prototipo visual de una propuesta de instalación de un sistema de pantallas para marketing.",
+              "fuente": "https://vimeo.com/107502361?fl=tl&fe=ec",
               "alinear": "centro",
-              "ancho": "100"
+              "ancho": "100",
+              "rol": "Realizador"
             },
             {
               "tipo": "Media",
