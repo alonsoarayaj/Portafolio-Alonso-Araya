@@ -266,12 +266,30 @@
           "elementos": [
             {
               "tipo": "Media",
+              "titulo": "\"Vientre Sagrado\" (Luz Divina)",
+              "rol": "Realizador, camarógrafo y editor.",
+              "texto": "Videoclip realizado para LuzdelYoga (Erika Romero)",
+              "fuente": "https://www.youtube.com/watch?v=Z7a2O2gF05E",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
               "titulo": "Encuentro Inesperado - Héctor Fuentes",
               "texto": "Este es uno de los temas del registro del concierto de Héctor Fuentes en el Civico en Valparaíso. ",
               "fuente": "https://vimeo.com/1259100555?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100",
               "rol": "Producción técnica, realización y edición."
+            },
+            {
+              "tipo": "Media",
+              "titulo": "",
+              "rol": "",
+              "texto": "",
+              "fuente": "",
+              "alinear": "centro",
+              "ancho": "100"
             }
           ]
         }
