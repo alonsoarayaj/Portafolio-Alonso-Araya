@@ -76,36 +76,6 @@
         },
         {
           "tipo": "Bloque",
-          "titulo": "Celebraciones Familiares",
-          "elementos": [
-            {
-              "tipo": "Media",
-              "titulo": "Título del video 1",
-              "texto": "Descripción breve",
-              "fuente": "",
-              "alinear": "centro",
-              "ancho": "100"
-            },
-            {
-              "tipo": "Media",
-              "titulo": "Título del video 2",
-              "texto": "Descripción breve",
-              "fuente": "",
-              "alinear": "centro",
-              "ancho": "100"
-            },
-            {
-              "tipo": "Media",
-              "titulo": "Título del video 3",
-              "texto": "Descripción breve",
-              "fuente": "",
-              "alinear": "centro",
-              "ancho": "100"
-            }
-          ]
-        },
-        {
-          "tipo": "Bloque",
           "titulo": "Marketing Redes Sociales",
           "elementos": [
             {
@@ -204,20 +174,21 @@
           "elementos": [
             {
               "tipo": "Media",
-              "titulo": "El sentido de educar",
+              "titulo": "El Sentido de Rducar",
               "texto": "Esta obra dirigida por Josefa Vera es el resultado de una evaluación grupal en la asignatura de Fundamentos Filosóficos y Sociales de la Educación, en la carrera de Pedagogía en Castellano y Comunicación de la PUCV.",
               "fuente": "https://vimeo.com/1259100526?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100",
-              "rol": "Producción ejecutiva, dirección de fotografía y edición."
+              "rol": "Producción ejecutiva, Dirección de fotografía y Ddición."
             },
             {
               "tipo": "Media",
-              "titulo": "Título del video 2",
-              "texto": "Descripción breve",
-              "fuente": "",
+              "titulo": "La Corteza de Acacia",
+              "texto": "Cortometraje autogestionado y dirigido por PazValentina. ",
+              "fuente": "https://www.youtube.com/watch?v=SoMxAPClOHA",
               "alinear": "centro",
-              "ancho": "100"
+              "ancho": "100",
+              "rol": "Producción Ejecutiva, Dirección de Fotografía, Edición"
             },
             {
               "tipo": "Media",
