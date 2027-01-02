@@ -76,6 +76,38 @@
         },
         {
           "tipo": "Bloque",
+          "elementos": [
+            {
+              "tipo": "Media",
+              "titulo": "Evento Escalada HardMoves - Tornamesa",
+              "rol": "Realización",
+              "texto": "Registro de evento de escalada en sector Tornamesa Barón en Valparaíso.",
+              "fuente": "https://vimeo.com/1259100552?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Evento Dona Barcelona",
+              "rol": "Es un evento gestionado por los alumnos de Producción de Eventos de Instituto Arcos Viña, que gestionan un evento para una marca local de ropa europea, Dona Barcelona.",
+              "texto": "",
+              "fuente": "https://vimeo.com/1259100543?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            },
+            {
+              "tipo": "Media",
+              "titulo": "Registro Festival de los Cerros ",
+              "rol": "Realización",
+              "texto": "Como parte del medio digital Seekr, asistimos a este evento comunitario en los cerros de Viña del Mar.",
+              "fuente": "https://vimeo.com/1259100551?fl=tl&fe=ec",
+              "alinear": "centro",
+              "ancho": "100"
+            }
+          ]
+        },
+        {
+          "tipo": "Bloque",
           "titulo": "Marketing Redes Sociales",
           "elementos": [
             {
@@ -176,26 +208,26 @@
               "tipo": "Media",
               "titulo": "Demostración Grúa Personal",
               "rol": "Realización",
-              "texto": "Registro de un producto en funcionamiento en tiempo real y un video demostrativo y promocional del producto y la marca.",
+              "texto": "Registro de un producto en funcionamiento en tiempo real y un video demostrativo y promocional del producto y la marca Harnes.",
               "fuente": "https://vimeo.com/1259100553?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100"
             },
             {
               "tipo": "Media",
-              "titulo": "",
-              "rol": "",
-              "texto": "",
-              "fuente": "",
+              "titulo": "Video Promocional Agencia Visceral",
+              "rol": "Dirección Audiovisual",
+              "texto": "Este video es un showcase de distintos productos y servicios publicitarios que la agencia Visceral ofrece a las marcas con las que trabaja.",
+              "fuente": "https://vimeo.com/1259100585?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100"
             },
             {
               "tipo": "Media",
-              "titulo": "",
-              "rol": "",
-              "texto": "",
-              "fuente": "",
+              "titulo": "Promocional Pausas Activas - 2021",
+              "rol": "Realización Audiovisual",
+              "texto": "Registro audiovisual de servicios de pausa activa prestado al interior de empresas.",
+              "fuente": "https://vimeo.com/1259100578?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100"
             }
@@ -208,12 +240,12 @@
           "elementos": [
             {
               "tipo": "Media",
-              "titulo": "El Sentido de Rducar",
+              "titulo": "El Sentido deEducar",
               "texto": "Esta obra dirigida por Josefa Vera es el resultado de una evaluación grupal en la asignatura de Fundamentos Filosóficos y Sociales de la Educación, en la carrera de Pedagogía en Castellano y Comunicación de la PUCV.",
               "fuente": "https://vimeo.com/1259100526?fl=tl&fe=ec",
               "alinear": "centro",
               "ancho": "100",
-              "rol": "Producción ejecutiva, Dirección de fotografía y Ddición."
+              "rol": "Producción Ejecutiva, Dirección de fotografía y Edición."
             },
             {
               "tipo": "Media",
